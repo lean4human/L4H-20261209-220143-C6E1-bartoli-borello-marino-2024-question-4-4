@@ -24,6 +24,30 @@
           "value": "这些例子说明，即使达到最小底域维数，仍可得到定理 2.1 和注 2.2 的 Frobenius 构造之外的射影等价类。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is represented with zero coefficients and has no projective point. A representation with one nonzero summand suffices for two-vector coverage. The four comparison indices are taken modulo five.",
+        "correspondence": {
+          "conclusion": "A single subspace for each field pair has dimension seven, covers by two vectors but fails one-vector coverage, minimizes dimension among two-covering subspaces, and has projective image unequal to every comparison set under every invertible semilinear map.",
+          "correspondence": "At ρ=t=2 the ambient extension-field dimension is four, and the paper’s comparison family has one Frobenius graph and two base-field coordinates. Any witness in the frozen odd degree-five family gives an affirmative example for the source question.",
+          "definitions": "Definitions 1.1, 1.2, 1.4 and 1.7 describe exact projective saturation, the point set of a base-field subspace and its minimum dimension. The Lean definitions use scalar combinations and nonzero projective representatives.",
+          "hypotheses": "The frozen family fixes ρ=t=2 and m=5. Lean quantifies finite fields F and E with an F-algebra structure on E and assumes degree five and odd base order.",
+          "reviewer": "site-review-Z7NI7A8v9XrDACSFa-MwJCjgdIloI8aHKtWtYOItKAk",
+          "scope": "The paper asks for examples. The frozen statement supplies a uniform family for odd base orders and fixes the other parameters. The classification raised separately on the same page remains a distinct question.",
+          "source_statement": "Question 4.4 on p. 13 asks for a minimum-dimension rank-ρ saturating system in V(ρt,qᵐ) inequivalent to the constructions of Theorem 2.1 and Remark 2.2."
+        },
+        "dependencies": "The target imports Mathlib and defines its own ambient space, coverage predicates and comparison sets. The paper’s Definitions 1.1, 1.2, 1.4 and 1.7, Theorem 2.1 and Remark 2.2 justify the interpretation. The pinned TrureTuring result is used in the solution file.",
+        "domains": "q ranges over odd prime powers. Subspaces and their dimensions use the base field F of order q. Spans and projective points in the four-dimensional ambient space use the degree-five extension E of order q⁵.",
+        "evidence": {
+          "audit_sha256": "5380e7f58d37d98a77e5528f173e62e152be0cf7ef32111831bd4b4ad14bdfa7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3916ad254d3a2d8fdd94ed8239b68ad6aa24eb7b6220284ed8ecc5b01ebdc281"
+        },
+        "nonvacuity": "The finite field of order 3 and its degree-five extension of order 243 meet the field, degree and parity hypotheses. Such an extension exists for every odd prime power.",
+        "preparer": "site-publication-15f90a1ce71c6c6064772e35d26e1e9355041271",
+        "reviewer": "site-review-Z7NI7A8v9XrDACSFa-MwJCjgdIloI8aHKtWtYOItKAk",
+        "source_sha256": "47e04e29e68bc1a51e2235656580b3222dd00faaea2ae34e9014265a64b7b2bb",
+        "target_digest": "2fb6b4d1f106fbc5e3d4bf46e61ff7e9fa59a41511db4ecde83d87a6b4fd13ee"
+      },
       "source": {
         "authors": [
           "Daniele Bartoli",
@@ -36,7 +60,7 @@
         "revision": "15f90a1ce71c6c6064772e35d26e1e9355041271",
         "sha256": "47e04e29e68bc1a51e2235656580b3222dd00faaea2ae34e9014265a64b7b2bb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2fb6b4d1f106fbc5e3d4bf46e61ff7e9fa59a41511db4ecde83d87a6b4fd13ee"
     }
   }
