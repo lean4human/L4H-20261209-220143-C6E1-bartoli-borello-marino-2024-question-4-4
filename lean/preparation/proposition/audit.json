@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Even base orders and other parameter choices are outside the frozen family. An odd example such as q=3 suffices for the paper’s existential question.",
+      "clause": "source-existence-scope",
+      "conclusion": "Producing a minimum, exact-rank witness outside the comparison classes in any one admissible instance answers Question 4.4 affirmatively.",
+      "definitions": "The paper uses an F-subspace to represent a linear set. Ambient E is E to the fourth power, and the associated point set retains nonzero E-lines.",
+      "dependencies": "Question 4.4 appears in §4, p. 13. The specialized comparison family comes from Theorem 2.1 and Remark 2.2 on pp. 6–7.",
+      "hypotheses": "The source permits the selection ρ=t=2 and m=5. The formal family uses odd finite base order and a finite degree-five field extension.",
+      "nonvacuity": "The inclusion of the field of order 3 into its degree-five extension gives a concrete instance of the antecedent of the formal proposition.",
+      "quantifiers": "The paper asks for examples with some parameter choice. The target universally quantifies the admissible field pairs, with one common witness for the requirements at each pair.",
+      "scope_and_credit": "Bartoli, Borello, and Marino ask the existence question. The frozen target records the uniform odd degree-five family supplied by the later fixed result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree is exactly five and q=2 fails the odd-cardinality premise. Every odd prime power satisfies the parity restriction.",
+      "clause": "finite-field-domain",
+      "conclusion": "Each admissible pair models the inclusion of the field of order q into the field of order q to the fifth power.",
+      "definitions": "The algebra map embeds the finite base field in E. Degree is Module.finrank F E and q is Fintype.card F.",
+      "dependencies": "The conventions in §1 on p. 3 fix prime-power q and an extension of degree m. Finite-field cardinality identifies the order of E.",
+      "hypotheses": "The finite field typeclasses, the degree condition and the parity condition realize precisely the stated field-family assumptions.",
+      "nonvacuity": "For each odd prime power a degree-five extension exists, so the quantification is realized by actual finite fields.",
+      "quantifiers": "Lean quantifies all finite field pairs with the indicated algebra structure before testing degree and odd base cardinality.",
+      "scope_and_credit": "The paper supplies the finite-field conventions. The fixed TrureTuring family supplies the odd-order and degree-five choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness of dimension seven must be nonzero, and its dimension is measured over F inside an ambient F-space of dimension twenty.",
+      "clause": "witness-dimension",
+      "conclusion": "The subspace attains dimension seven exactly, as required by the formula m(t−1)+ρ in Theorem 2.1 for these parameters.",
+      "definitions": "Ambient E is the product of two coordinate pairs, and Module.finrank F U is the vector-space dimension over the base field.",
+      "dependencies": "Theorem 2.1 on pp. 6–7 gives the comparison dimension. The two coverage clauses and the final inequality checks concern this same witness.",
+      "hypotheses": "The specialized parameters give k=ρt=4, and the ambient extension has base dimension five.",
+      "nonvacuity": "Odd orders such as q=3 give ambient dimension twenty over F and genuinely allow seven-dimensional F-subspaces.",
+      "quantifiers": "For each admissible pair the existential binder supplies one subspace U used in every subsequent conjunct of the target.",
+      "scope_and_credit": "The original paper gives the minimum value. The alternative minimum witness is attributed to the later construction in the fixed declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both coefficients may be zero for z=0. One-vector cover is included when a coefficient is zero, and repeating a point does not change its span.",
+      "clause": "two-vector-coverage",
+      "conclusion": "Every nonzero projective point is covered by at most two points of L_U, and its vector representatives admit the stated decompositions.",
+      "definitions": "A sum a • u + b • v is membership in the E-span of u and v. Nonzero summands give the corresponding representatives of projective points.",
+      "dependencies": "Definition 1.1(a) on p. 3 uses projective spans over the extension field, and Definition 1.4 on p. 4 transfers coverage to the system.",
+      "hypotheses": "U is an F-subspace. The span uses E, the coordinate field of the ambient space and of the projective geometry.",
+      "nonvacuity": "E^4 has nonzero vectors. The equality must hold for all four-coordinate vectors and hence for all nonzero projective representatives.",
+      "quantifiers": "For every ambient vector z there exist two vectors from U and coefficients in E, with the choices allowed to depend on z.",
+      "scope_and_credit": "The paper supplies projective coverage. This clause expresses the same two-point obligation in vector coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is always a scalar multiple of the zero vector of U. A vector witnessing failure of coversOne is therefore nonzero.",
+      "clause": "one-vector-failure",
+      "conclusion": "At least one projective point lies outside L_U. Together with the preceding coverage requirement this gives rank two in Definition 1.4.",
+      "definitions": "The predicate coversOne requires a scalar multiple of a single U-vector. For a nonzero z that means its E-line occurs in L_U.",
+      "dependencies": "Definitions 1.1(b) and 1.4 on pp. 3–4 specify that the number of points needed to cover every point is minimal.",
+      "hypotheses": "The same U already has two-vector coverage. Failure of one-vector coverage gives exact saturation rank two.",
+      "nonvacuity": "This adds a substantive condition, since the full ambient subspace covers every vector with one vector and cannot satisfy the clause.",
+      "quantifiers": "Negating universal one-vector coverage yields an ambient vector z for which no u from U and no coefficient in E represent z.",
+      "scope_and_credit": "The exactness requirement belongs to the paper’s definition of saturation rank and applies to the selected witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-covering competitor hits every projective point. The point count is at least q¹⁵, which exceeds the fewer than q⁶ nonzero representatives available in dimensions at most six.",
+      "clause": "minimum-among-competitors",
+      "conclusion": "Every competitor has dimension at least seven, and the witness attains that value. This entails the minimum of Definition 1.7.",
+      "definitions": "The predicate coversTwo gives the coverage condition on the competitor, and Module.finrank F compares base-field dimensions.",
+      "dependencies": "Definition 1.7 on p. 4 sets the dimension criterion and Theorem 2.1 on p. 6 gives the minimum for this block family.",
+      "hypotheses": "The witness has dimension seven by the previous conjunct. Each competitor is a base-field subspace satisfying the indicated coverage.",
+      "nonvacuity": "The constructed witness is itself a two-covering competitor, so the universal comparison has at least one admissible F-subspace.",
+      "quantifiers": "The inequality is tested for every F-subspace of the same ambient space with two-vector coverage, independently of the choice of witness.",
+      "scope_and_credit": "The minimum value comes from the paper. This Lean clause explicitly extends the dimension check to two-covering systems that could also cover by one vector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded before projectivization. Multiple representatives on one E-line describe only one point of the set.",
+      "clause": "projective-linear-set",
+      "conclusion": "The Lean set is L_W as in Definition 1.2, with equality of points identifying representatives of the same E-line.",
+      "definitions": "Projectivization.mk E gives the E-line of a nonzero vector. The set comprehension takes the classes of exactly the nonzero representatives in W.",
+      "dependencies": "Definition 1.2 on p. 3 defines L_W, and the four coordinate factors of Ambient E give PG(3,q⁵).",
+      "hypotheses": "The subspace is defined over F, while the equivalence class of its nonzero vector is taken over E in projective dimension three.",
+      "nonvacuity": "For the dimension-seven witness there is a nonzero representative, so its associated projective set is nonempty.",
+      "quantifiers": "For a given projective point, membership means that some nonzero vector of the chosen F-subspace represents that point.",
+      "scope_and_credit": "The point-set construction is the one used by the paper and underlies both the witness and each comparison system.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case s=1 recovers Theorem 2.1, and the index s=4 uses the fourth iterate of q-Frobenius. The range includes the zero vector.",
+      "clause": "frobenius-comparison-graphs",
+      "conclusion": "The range is precisely M_s and its projective point set is the one compared with the image of L_U.",
+      "definitions": "The first pair is the graph of iterated q-Frobenius. The last pair uses the natural algebra embeddings of the two base-field inputs.",
+      "dependencies": "Theorem 2.1 on p. 6 gives the standard block and Remark 2.2 on p. 7 permits the coprime Frobenius exponents.",
+      "hypotheses": "There is one Frobenius block because t−1=1 and it has two coordinates because ρ=2. The tail also has two coordinates.",
+      "nonvacuity": "The x-coordinate preserves all inputs x. This is a genuine graph for every s with independent final base-field coordinates.",
+      "quantifiers": "For each comparison index the range quantifies x over E and the final two coordinates independently over F.",
+      "scope_and_credit": "These comparison graphs are due to Bartoli, Borello, and Marino. The later difference-polynomial witness appears in the solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every exponent congruent to zero modulo five is excluded. Exponents above four give a previously listed map when their residue is nonzero.",
+      "clause": "comparison-index-domain",
+      "conclusion": "The comparison predicate ranges over every Frobenius graph prescribed by the source for the fixed family.",
+      "definitions": "Iterating the q-Frobenius automorphism s times gives the map x ↦ x^(q^s). Its order on E over F is five.",
+      "dependencies": "The index reduction uses the degree-five finite-field Frobenius action and the condition in Remark 2.2 on p. 7.",
+      "hypotheses": "Remark 2.2 allows exponents coprime to m. For m=5 those indices have nonzero residue modulo five.",
+      "nonvacuity": "Each of 1, 2, 3 and 4 is coprime to five, and s=1 supplies the comparison explicitly constructed by the theorem.",
+      "quantifiers": "The outer Fin 4 binder quantifies the four indices 0 through 3. The exponent shift by one enumerates the four representatives 1 through 4.",
+      "scope_and_credit": "The coprime exponents are from the paper. The Fin 4 shift makes their specialization explicit in the frozen Lean definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity and all invertible linear transformations are included via the identity field automorphism. Equality is tested as a point-set equality.",
+      "clause": "projective-semilinear-inequivalence",
+      "conclusion": "No induced projective semilinear transformation sends L_U onto the comparison point set. A map in the inverse direction is equally excluded by invertibility.",
+      "definitions": "The injective semilinear map induces a map on E-lines. The Lean image expression is the set of images of points of L_U.",
+      "dependencies": "Question 4.4 on p. 13 asks for inequivalence. The frozen text makes the projective semilinear group explicit. The upstream theorem proves non-inclusion, from which inequality follows.",
+      "hypotheses": "The companion can be any field automorphism of E, as the assumptions explicitly state. The map T is an automorphism of the four-coordinate ambient space.",
+      "nonvacuity": "For every field pair the identity gives an admissible map, and all four indices are present, so the comparison has genuinely quantified instances.",
+      "quantifiers": "For every index, companion field automorphism and invertible semilinear map with that companion, the corresponding projective sets must be unequal.",
+      "scope_and_credit": "The inequivalence question is due to the paper authors. The target uses projective semilinear equivalence and includes the linear case. Nyx GPT Pro receives credit for the cited solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3916ad254d3a2d8fdd94ed8239b68ad6aa24eb7b6220284ed8ecc5b01ebdc281",
+  "repository": "lean4human/L4H-20261209-220143-C6E1-bartoli-borello-marino-2024-question-4-4",
+  "reviewer_operation": "site-review-Z7NI7A8v9XrDACSFa-MwJCjgdIloI8aHKtWtYOItKAk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 4.4 on p. 13 asks for an example with exact saturation rank, minimum base-field dimension and inequivalence to both cited constructions. The frozen README states the chosen odd degree-five family and all three obligations. The clauses account for the field types and quantifier order, the dimension-seven witness, coverage and its exactness, the minimum, and all four projective comparison sets. Definitions 1.1, 1.2, 1.4 and 1.7 fix the geometric meaning, and Theorem 2.1 with Remark 2.2 fixes the comparison parameters. The explicit semilinear action includes the linear action. Any admissible instance gives a positive answer to the paper’s existence question. The independently stated classification and Questions 4.2 and 4.3 have their own source coordinates.",
+  "source_digest": "47e04e29e68bc1a51e2235656580b3222dd00faaea2ae34e9014265a64b7b2bb",
+  "target_id": "proposition"
+}
