@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-220143-C6E1-bartoli-borello-marino-2024-question-4-4",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Question 4.4 asks whether, for some parameters, there is a rank-$\\rho$ saturating system in $V(\\rho t,q^m)$ of minimum $\\mathbb{F}_q$-dimension whose projective linear set is inequivalent to those of Theorem 2.1 and Remark 2.2.\n\nFor the parameter family $\\rho=t=2$ and $m=5$, show that for every odd prime power $q$ there exists an $F$-subspace $U\\le E^4$ of dimension $7$ with the following properties.\n\n- Every vector of $E^4$ lies in the $E$-span of at most two vectors from $U$, and some vector lies in no $E$-span of a single vector from $U$.\n- Every $F$-subspace of $E^4$ with the two-vector covering property has $F$-dimension at least $7$.\n- For every $s\\in\\{1,2,3,4\\}$, no invertible semilinear transformation of $E^4$ carries $L_U$ onto $L_{M_s}$.",
+          "title": "Bartoli–Borello–Marino Question 4.4 on rank-two saturating systems in degree five for odd q",
+          "value": "These examples show that minimum base-field dimension allows projective equivalence classes beyond the Frobenius constructions of Theorem 2.1 and Remark 2.2."
+        },
+        "zh": {
+          "statement": "问题 4.4 问能否选取一组参数，在 $V(\\rho t,q^m)$ 中找到一个具有最小 $\\mathbb{F}_q$-维数的秩 $\\rho$ 饱和系统，使其射影线性集与定理 2.1 和注 2.2 所构造的射影线性集均不等价。\n\n取参数 $\\rho=t=2$、$m=5$。证明对每个奇素数幂 $q$，都存在一个 $7$ 维 $F$-子空间 $U\\le E^4$，满足以下条件。\n\n- $E^4$ 的每个向量都在 $U$ 中至多两个向量的 $E$-线性张成空间内，并且存在一个向量不在 $U$ 中任何单个向量的 $E$-线性张成空间内。\n- $E^4$ 中具有上述两向量覆盖性质的每个 $F$-子空间，其 $F$-维数都至少为 $7$。\n- 对每个 $s\\in\\{1,2,3,4\\}$，都不存在将 $L_U$ 映到 $L_{M_s}$ 的可逆半线性变换。",
+          "title": "Bartoli–Borello–Marino 问题 4.4（奇数阶底域、五次扩张中的秩二饱和系统）",
+          "value": "这些例子说明，即使达到最小底域维数，仍可得到定理 2.1 和注 2.2 的 Frobenius 构造之外的射影等价类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniele Bartoli",
+          "Martino Borello",
+          "Giuseppe Marino"
+        ],
+        "locator": "arXiv:2306.17081v2, §4, Question 4.4, p. 13. See Definitions 1.1–1.4, pp. 3–4, Theorem 2.1, pp. 6–7, and Remark 2.2, p. 7.",
+        "path": "README.md",
+        "prior_credit": "Daniele Bartoli, Martino Borello, and Giuseppe Marino pose Question 4.4 in the cited preprint. TrureTuring's fixed Lean declaration credits Nyx GPT Pro with the difference-polynomial construction and proof. It supplies an example in extension degree five for every odd base order, with saturation rank two and ambient dimension four.",
+        "revision": "15f90a1ce71c6c6064772e35d26e1e9355041271",
+        "sha256": "47e04e29e68bc1a51e2235656580b3222dd00faaea2ae34e9014265a64b7b2bb"
+      },
+      "state": "preparing",
+      "target_digest": "2fb6b4d1f106fbc5e3d4bf46e61ff7e9fa59a41511db4ecde83d87a6b4fd13ee"
+    }
+  }
 }
