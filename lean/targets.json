@@ -33,11 +33,11 @@
         "locator": "arXiv:2306.17081v2, §4, Question 4.4, p. 13. See Definitions 1.1–1.4, pp. 3–4, Theorem 2.1, pp. 6–7, and Remark 2.2, p. 7.",
         "path": "README.md",
         "prior_credit": "Daniele Bartoli, Martino Borello, and Giuseppe Marino pose Question 4.4 in the cited preprint. TrureTuring's fixed Lean declaration credits Nyx GPT Pro with the difference-polynomial construction and proof. It supplies an example in extension degree five for every odd base order, with saturation rank two and ambient dimension four.",
-        "revision": "15f90a1ce71c6c6064772e35d26e1e9355041271",
-        "sha256": "47e04e29e68bc1a51e2235656580b3222dd00faaea2ae34e9014265a64b7b2bb"
+        "revision": "6706ed60c53727770736bcbea5a643f3b90c14f3",
+        "sha256": "9ac016b592330afc5f6f3682b34638f100b7fb2d68c169198e03ed74bb70c544"
       },
       "state": "preparing",
-      "target_digest": "2fb6b4d1f106fbc5e3d4bf46e61ff7e9fa59a41511db4ecde83d87a6b4fd13ee"
+      "target_digest": "a34b9cb305e5e4d1f2c71bb4dc82e9c6888b4bf920d866a0d8d4abf542f23a0d"
     }
   }
 }
