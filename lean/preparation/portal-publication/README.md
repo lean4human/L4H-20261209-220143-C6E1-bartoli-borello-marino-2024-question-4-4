@@ -29,3 +29,23 @@ The portal freezes the statement below and registers the exact [Lean target](../
     $$M_s=\{(x,x^{q^s},a,b):x\in E,\ a,b\in F\},\qquad s\in\{1,2,3,4\}.$$
     
     Theorem 2.1 uses $s=1$. Remark 2.2 allows $\gcd(s,5)=1$, which gives these same four powers since the $q$-Frobenius on $E$ has period $5$. The semilinear maps may use any field automorphism of $E$.
+
+## Source attribution
+
+Authors: Daniele Bartoli, Martino Borello, Giuseppe Marino
+
+Location: arXiv:2306.17081v2, §4, Question 4.4, p. 13. See Definitions 1.1–1.4, pp. 3–4, Theorem 2.1, pp. 6–7, and Remark 2.2, p. 7.
+
+Daniele Bartoli, Martino Borello, and Giuseppe Marino pose Question 4.4 in the cited preprint. TrureTuring's fixed Lean declaration credits Nyx GPT Pro with the difference-polynomial construction and proof. It supplies an example in extension degree five for every odd base order, with saturation rank two and ambient dimension four.
+
+Previous manuscript commit: `15f90a1ce71c6c6064772e35d26e1e9355041271`
+
+## 中文题面
+
+问题 4.4 问能否选取一组参数，在 $V(\rho t,q^m)$ 中找到一个具有最小 $\mathbb{F}_q$-维数的秩 $\rho$ 饱和系统，使其射影线性集与定理 2.1 和注 2.2 所构造的射影线性集均不等价。
+
+取参数 $\rho=t=2$、$m=5$。证明对每个奇素数幂 $q$，都存在一个 $7$ 维 $F$-子空间 $U\le E^4$，满足以下条件。
+
+- $E^4$ 的每个向量都在 $U$ 中至多两个向量的 $E$-线性张成空间内，并且存在一个向量不在 $U$ 中任何单个向量的 $E$-线性张成空间内。
+- $E^4$ 中具有上述两向量覆盖性质的每个 $F$-子空间，其 $F$-维数都至少为 $7$。
+- 对每个 $s\in\{1,2,3,4\}$，都不存在将 $L_U$ 映到 $L_{M_s}$ 的可逆半线性变换。

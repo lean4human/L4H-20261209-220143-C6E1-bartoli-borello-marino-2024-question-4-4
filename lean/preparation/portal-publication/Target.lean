@@ -40,6 +40,8 @@ def wishpool_target_prop : Prop :=
         ∀ (s : Fin 4) (σ : E ≃+* E),
           letI : RingHomInvPair (σ : E →+* E) (σ.symm : E →+* E) :=
             RingHomInvPair.of_ringEquiv σ
+          letI : RingHomInvPair (σ.symm : E →+* E) (σ : E →+* E) :=
+            RingHomInvPair.of_ringEquiv σ.symm
           ∀ T : Ambient E ≃ₛₗ[(σ : E →+* E)] Ambient E,
             Projectivization.map T.toLinearMap T.injective '' projectivePoints U ≠
               projectivePoints (moore F E s)
