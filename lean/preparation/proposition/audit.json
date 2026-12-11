@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest odd order is q = 3 and belongs to the family. Even orders and extension degrees other than five fall outside the stated family.",
+      "clause": "finite-field-family",
+      "conclusion": "For each admissible pair the target must supply a witness simultaneously satisfying the dimension, covering, minimality and inequivalence clauses.",
+      "definitions": "Fintype.card F is q. The algebra map embeds the base field in E, and Module.finrank F E measures extension degree. Finite E gives the finite extension field of order q^5.",
+      "dependencies": "The field, algebra, cardinality and dimension notions come from Mathlib. The paper sets finite-field notation and parameter ranges in Section 1 on page 3.",
+      "hypotheses": "The only size restrictions are degree five and odd base order. The ambient product has four E-coordinates, which is k = ρt for ρ = t = 2.",
+      "nonvacuity": "For every odd prime power q the finite field of order q^5 contains its subfield of order q and has degree five over that subfield.",
+      "quantifiers": "The target is uniform over all finite field pairs with the specified algebra structure, degree and odd base cardinality. This realizes every odd prime power in the selected family.",
+      "scope_and_credit": "Bartoli, Borello and Marino ask for examples in Question 4.4. The frozen manuscript selects the uniform odd-order family recorded by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector contributes no projective point. Different nonzero vectors on one E-line define a single point of the set.",
+      "clause": "projective-linear-set",
+      "conclusion": "The same projective-point operation is used for the witness and each comparison subspace, giving the point sets being compared.",
+      "definitions": "Ambient E is the product (E × E) × (E × E), and its projectivization takes one-dimensional E-subspaces. The set comprehension collects the classes of nonzero members of U.",
+      "dependencies": "Definition 1.2 supplies the linear set. Definition 1.3 concerns weights, which the target has no need to quantify over.",
+      "hypotheses": "The subspace is linear over F through the algebra map F → E. The ambient projective quotient uses scalar multiplication over E.",
+      "nonvacuity": "The ambient four-space has nonzero vectors and the witness has positive F-dimension, so its point set has projective representatives.",
+      "quantifiers": "A point belongs to the projective linear set exactly when at least one nonzero representative vector belongs to the given F-submodule.",
+      "scope_and_credit": "The definition is from the original paper. Both locales use the E-line of a nonzero subspace vector as a projective point.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ambient F-dimension is twenty, so a seven-dimensional F-subspace is dimensionally possible. A different dimension would fail the equality.",
+      "clause": "witness-dimension",
+      "conclusion": "The witness has dimension exactly seven and attains the minimum when combined with the universal lower bound clause.",
+      "definitions": "Submodule F (Ambient E) is an F-vector subspace of E^4, and finrank F U computes its dimension over the base field.",
+      "dependencies": "The paper establishes the numerical benchmark in Theorem 2.1. The cited fixed declaration supplies a witness by a separate construction.",
+      "hypotheses": "The degree is five and the saturation and block-count parameters are both two. Theorem 2.1 evaluates the dimension benchmark as 5(2 − 1) + 2 = 7.",
+      "nonvacuity": "The comparison construction already has the benchmark dimension, and the fixed result supplies a distinct-class witness at that same dimension.",
+      "quantifiers": "For each field pair a single existential U is chosen before the covering, minimum-dimension and projective comparison clauses are imposed.",
+      "scope_and_credit": "The numerical minimum comes from the original theorem. The difference-polynomial witness at that minimum is credited to Nyx GPT Pro in the fixed Lean source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coefficient allows a single effective summand. Zero is represented with both coefficients zero. Proportional nonzero terms reduce to a one-point span.",
+      "clause": "two-vector-cover",
+      "conclusion": "Every nonzero ambient vector gives a projective point in a span of at most two points of L_U, and the vector formulation also covers zero.",
+      "definitions": "coversTwo writes membership in an E-span as an E-linear combination of two members of the F-subspace.",
+      "dependencies": "Definition 1.1(a) defines coverage by projective spans, and Definition 1.4 applies it to the linear set attached to a subspace.",
+      "hypotheses": "The cover is taken in the E-vector space whose projectivization is PG(3,q^5). The vectors providing the cover come from the F-subspace.",
+      "nonvacuity": "The quantified ambient space contains nonzero vectors. The witness must cover each such vector, including points outside its own linear set.",
+      "quantifiers": "The witnesses u, v and the two E-scalars are chosen for each ambient vector z. The vectors lie in the same previously chosen U.",
+      "scope_and_credit": "This is the coverage part of the paper’s rank-two condition. The separate failure of one-vector coverage fixes the rank exactly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every subspace contains zero and zero has a one-term representation. A vector witnessing the negation must represent a nonzero projective point.",
+      "clause": "one-vector-cover-fails",
+      "conclusion": "The least saturation parameter is two by Definition 1.1(b), hence the associated subspace is a rank-two saturating system.",
+      "definitions": "coversOne is the universal assertion that every z equals a scalar multiple of a vector in U. Its negation expresses the failure of rank-one coverage.",
+      "dependencies": "Definition 1.1(b) requires the least saturation parameter. Definition 1.4 passes this condition from the linear set to the underlying system.",
+      "hypotheses": "The same subspace is already required to cover every vector by at most two members. Scalar multiplication is over E in both cover predicates.",
+      "nonvacuity": "The fixed theorem supplies the negated cover for its particular rank-seven witness. The condition genuinely excludes a one-covering subspace.",
+      "quantifiers": "Negating the all-vector one-cover condition says some ambient vector has no representation by any U-member and any E-scalar.",
+      "scope_and_credit": "The paper distinguishes the saturation parameter from base-field dimension. The selected target requires parameter two and dimension seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is covered by zero coefficients. A one-covering V qualifies for the comparison by extending its one-term representations with a zero second term.",
+      "clause": "minimum-dimension",
+      "conclusion": "Every rank-two saturating system is two-covering and is covered by the lower bound. The dimension-seven witness attains that bound.",
+      "definitions": "The inequality compares F-dimensions and uses the exact dimension of U. Any two-covering V belongs to the comparison domain of the frozen lower bound.",
+      "dependencies": "Definition 1.7 defines the minimum over rank-ρ systems. Theorem 2.1 yields seven, and the registered Lean result provides the bound for all two-covering V.",
+      "hypotheses": "The uniform odd-order and degree-five hypotheses still apply. A candidate V needs only coversTwo, with no separate exact-rank or inequivalence hypothesis.",
+      "nonvacuity": "Both the full ambient submodule and the dimension-seven witness have the two-vector covering property, so the universal comparison has instances.",
+      "quantifiers": "The lower bound is universal over all F-subspaces V with the two-vector property for the same field pair, independently of the projective class of V.",
+      "scope_and_credit": "The manuscript explicitly adopts the two-cover formulation of the minimum. It is the same quantifier and direction as in the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponents divisible by five are excluded by the coprimality requirement. Any allowed exponent outside the four representatives repeats one of these powers.",
+      "clause": "frobenius-comparisons",
+      "conclusion": "Theorem 2.1 yields the exponent s = 1, and Remark 2.2 yields every coprime exponent modulo five, represented by s = 1, 2, 3, 4.",
+      "definitions": "The range of the first block is the graph of the specified q-Frobenius power. The second block uses the two images of the base-field algebra map.",
+      "dependencies": "Theorem 2.1 and Remark 2.2 give the construction. Mathlib’s finite-field Frobenius algebra homomorphism gives the corresponding graph map.",
+      "hypotheses": "With ρ = t = 2, there is one Frobenius block and two base-field coordinates. The extension is of degree five, so the q-Frobenius has order five.",
+      "nonvacuity": "There are four index values. Each comparison space contains vectors with nonzero last coordinates and therefore has a nonempty projective set.",
+      "quantifiers": "For each Fin 4 index, s.val + 1 runs from one to four. In each range construction x ranges freely in E, and a and b range freely and independently in F.",
+      "scope_and_credit": "The comparison spaces are credited to the paper. They serve as the reference family against which the newly cited witness is tested.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity field automorphism gives the linear case. Other field automorphisms of E are included without an F-linearity condition on the semilinear map.",
+      "clause": "semilinear-inequivalence",
+      "conclusion": "No allowable transformation identifies the two projective point sets. Invertibility yields the same inequivalence if the comparison is written in the reverse direction.",
+      "definitions": "The injective semilinear equivalence induces a map of projective points. The set image of L_U under that map is required to differ from L_{M_s}.",
+      "dependencies": "The comparison refers to Question 4.4 and the earlier Moore-type construction. The upstream non-inclusion implies inequality because any equality gives inclusion of its left-hand set.",
+      "hypotheses": "The two local RingHomInvPair terms come from σ and its inverse. They implement the semilinear equivalence binder for the already quantified field automorphism.",
+      "nonvacuity": "Identity on E and identity on the ambient space are among the comparisons, and both input point sets have nonzero representatives.",
+      "quantifiers": "The target universally quantifies over all four indices, every ring automorphism σ of E and every invertible σ-semilinear transformation of the ambient space.",
+      "scope_and_credit": "The question about new equivalence classes is from the paper. The fixed declaration credits Nyx GPT Pro for a positive witness throughout this odd-order family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f10ba1666f8642559baf3594d3a35c458d84457ec5e7c8e0a3b1681f12fd5194",
+  "repository": "lean4human/L4H-20261209-220143-C6E1-bartoli-borello-marino-2024-question-4-4",
+  "reviewer_operation": "site-review-zN1wvdPBgGmE1CTrT1cnrq4ogwtg9eThdU222gC5JnY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese statements specify the same odd-order degree-five family of Question 4.4. The frozen definitions specify the fields, projective points and all Frobenius comparison subspaces. The clauses anchor each mathematical obligation in the frozen README and Target: existence with dimension seven, two-term coverage, failure of one-term coverage, the universal lower bound and projective semilinear inequivalence. Definitions 1.1, 1.2, 1.4 and 1.7 and Theorem 2.1 and Remark 2.2 account for their meanings at this specialization. The cited prior result proves the positive direction for the frozen target, while the original question was posed as open in the cited version.",
+  "source_digest": "9ac016b592330afc5f6f3682b34638f100b7fb2d68c169198e03ed74bb70c544",
+  "target_id": "proposition"
+}

@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q$ be an odd prime power, $F=\\mathbb{F}_q$ and $E=\\mathbb{F}_{q^5}$.",
+      "id": "finite-field-family",
+      "lean_fragment": "  ∀ (F E : Type) [Field F] [Fintype F] [Field E] [Finite E] [Algebra F E],\n    Module.finrank F E = 5 → Odd (Fintype.card F) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an $F$-subspace $W\\le E^4$, let $L_W=\\{[w]:w\\in W\\setminus\\{0\\}\\}$ in $\\mathrm{PG}(3,q^5)$, where $[w]$ denotes the $E$-line spanned by $w$.",
+      "id": "projective-linear-set",
+      "lean_fragment": "  {p | ∃ v ∈ U, ∃ hv : v ≠ 0, Projectivization.mk E v hv = p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists an $F$-subspace $U\\le E^4$ of dimension $7$",
+      "id": "witness-dimension",
+      "lean_fragment": "      ∃ U : Submodule F (Ambient E),\n        Module.finrank F U = 7",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every vector of $E^4$ lies in the $E$-span of at most two vectors from $U$",
+      "id": "two-vector-cover",
+      "lean_fragment": "  ∀ z : BartoliBorelloMarino44.Ambient E, ∃ u ∈ U, ∃ v ∈ U, ∃ a b : E, a • u + b • v = z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and some vector lies in no $E$-span of a single vector from $U$.",
+      "id": "one-vector-cover-fails",
+      "lean_fragment": "        Module.finrank F U = 7 ∧ coversTwo U ∧ ¬ coversOne U ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every $F$-subspace of $E^4$ with the two-vector covering property has $F$-dimension at least $7$.",
+      "id": "minimum-dimension",
+      "lean_fragment": "        (∀ V : Submodule F (Ambient E), coversTwo V → Module.finrank F U ≤ Module.finrank F V) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$M_s=\\{(x,x^{q^s},a,b):x\\in E,\\ a,b\\in F\\},\\qquad s\\in\\{1,2,3,4\\}.$$",
+      "id": "frobenius-comparisons",
+      "lean_fragment": "  let f := (FiniteField.frobeniusAlgHom F E ^ (s.val + 1)).toLinearMap\n  LinearMap.range ((LinearMap.id.prod f).prodMap\n    ((Algebra.linearMap F E).prodMap (Algebra.linearMap F E)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $s\\in\\{1,2,3,4\\}$, no invertible semilinear transformation of $E^4$ carries $L_U$ onto $L_{M_s}$.",
+      "id": "semilinear-inequivalence",
+      "lean_fragment": "          ∀ T : Ambient E ≃ₛₗ[(σ : E →+* E)] Ambient E,\n            Projectivization.map T.toLinearMap T.injective '' projectivePoints U ≠\n              projectivePoints (moore F E s)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6706ed60c53727770736bcbea5a643f3b90c14f3",
+  "reading": {
+    "en": {
+      "contribution": "This target asks for dimension-seven witnesses in four ambient coordinates over degree-five extensions, uniformly over odd base orders, distinct up to projective semilinear equivalence from all four Frobenius comparisons.",
+      "credit": "Daniele Bartoli, Martino Borello and Giuseppe Marino pose the question in arXiv:2306.17081v2. The fixed TrureTuring Lean declaration credits Nyx GPT Pro for the difference-polynomial witness and its proof.",
+      "motivation": "The minimum dimension bounds the size of a saturating linear system. Question 4.4 asks whether additional projective equivalence classes occur at that dimension.",
+      "statement": "Question 4.4 asks whether, for some parameters, there is a rank-$\\rho$ saturating system in $V(\\rho t,q^m)$ of minimum $\\mathbb{F}_q$-dimension whose projective linear set is inequivalent to those of Theorem 2.1 and Remark 2.2.\n\nFor the parameter family $\\rho=t=2$ and $m=5$, show that for every odd prime power $q$ there exists an $F$-subspace $U\\le E^4$ of dimension $7$ with the following properties.\n\n- Every vector of $E^4$ lies in the $E$-span of at most two vectors from $U$, and some vector lies in no $E$-span of a single vector from $U$.\n- Every $F$-subspace of $E^4$ with the two-vector covering property has $F$-dimension at least $7$.\n- For every $s\\in\\{1,2,3,4\\}$, no invertible semilinear transformation of $E^4$ carries $L_U$ onto $L_{M_s}$.",
+      "title": "Bartoli–Borello–Marino Question 4.4 on rank-two saturating systems in degree five for odd q"
+    },
+    "zh": {
+      "contribution": "本目标在每个奇数阶底域的五次扩张上，要求给出四维环境空间内底域维数为七的秩二饱和系统，并排除与四种 Frobenius 比较线性集的射影半线性等价。",
+      "credit": "Daniele Bartoli、Martino Borello 和 Giuseppe Marino 在 arXiv:2306.17081v2 提出原题。固定的 TrureTuring Lean 声明将差分多项式构造及证明归功于 Nyx GPT Pro。",
+      "motivation": "饱和系统的最小底域维数衡量它可以有多小。问题 4.4 询问达到该维数时，能否找到与论文中 Frobenius 构造属于不同射影等价类的系统。",
+      "statement": "问题 4.4 问能否选取一组参数，在 $V(\\rho t,q^m)$ 中找到一个具有最小 $\\mathbb{F}_q$-维数的秩 $\\rho$ 饱和系统，使其射影线性集与定理 2.1 和注 2.2 所构造的射影线性集均不等价。\n\n取参数 $\\rho=t=2$、$m=5$。证明对每个奇素数幂 $q$，都存在一个 $7$ 维 $F$-子空间 $U\\le E^4$，满足以下条件。\n\n- $E^4$ 的每个向量都在 $U$ 中至多两个向量的 $E$-线性张成空间内，并且存在一个向量不在 $U$ 中任何单个向量的 $E$-线性张成空间内。\n- $E^4$ 中具有上述两向量覆盖性质的每个 $F$-子空间，其 $F$-维数都至少为 $7$。\n- 对每个 $s\\in\\{1,2,3,4\\}$，都不存在将 $L_U$ 映到 $L_{M_s}$ 的可逆半线性变换。",
+      "title": "Bartoli–Borello–Marino 问题 4.4（奇数阶底域、五次扩张中的秩二饱和系统）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-220143-C6E1-bartoli-borello-marino-2024-question-4-4",
+  "review_scope": {
+    "boundary_cases": "Zero is covered by zero coefficients and omitted from projectivization. The smallest odd base order is included. The permitted Frobenius exponents form the four nonzero classes modulo five.",
+    "correspondence": {
+      "conclusion": "One dimension-seven F-subspace covers all ambient vectors by two terms, fails one-term coverage, meets the minimum against all two-covering subspaces and avoids every semilinear projective comparison.",
+      "correspondence": "The range defining each Moore block is the stated Frobenius graph with two base-field coordinates. Projectivization realizes the nonzero-vector classes and sends them along the quantified equivalence.",
+      "definitions": "Definitions 1.1, 1.2 and 1.4 give exact saturation and the associated projective point set. Definition 1.7 defines the minimum base-field dimension among the systems.",
+      "hypotheses": "The frozen manuscript fixes ρ = t = 2 and m = 5, and asks uniformly over all odd prime powers. Lean encodes the same field data through F, E and their algebra map.",
+      "reviewer": "site-review-zN1wvdPBgGmE1CTrT1cnrq4ogwtg9eThdU222gC5JnY",
+      "scope": "The frozen target supplies an affirmative example family for the existential question. The independent Questions 4.2 and 4.3 and the wider classification discussion have their own scopes.",
+      "source_statement": "Question 4.4 on page 13 of arXiv:2306.17081v2 asks for minimum-dimension rank-ρ examples inequivalent to the constructions of Theorem 2.1 and Remark 2.2."
+    },
+    "dependencies": "Use the versioned paper, the frozen README and Target, and Mathlib’s finite-field, submodule and projectivization definitions. The registered proof is a fixed TrureTuring reference for later topic CI.",
+    "domains": "The vector domain is E^4, subspaces and dimensions use F, projective spans and scalars use E, and semilinearity can use any field automorphism of E.",
+    "nonvacuity": "Finite-field extensions of every stated order exist. The fixed upstream declaration gives a single explicit dimension-seven witness for each admissible pair, and the comparison family is nonempty.",
+    "preparer": "site-publication-6706ed60c53727770736bcbea5a643f3b90c14f3",
+    "reviewer": "site-review-zN1wvdPBgGmE1CTrT1cnrq4ogwtg9eThdU222gC5JnY",
+    "source_sha256": "9ac016b592330afc5f6f3682b34638f100b7fb2d68c169198e03ed74bb70c544",
+    "target_digest": "a34b9cb305e5e4d1f2c71bb4dc82e9c6888b4bf920d866a0d8d4abf542f23a0d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniele Bartoli",
+      "Martino Borello",
+      "Giuseppe Marino"
+    ],
+    "locator": "arXiv:2306.17081v2, §4, Question 4.4, p. 13. See Definitions 1.1–1.4, pp. 3–4, Theorem 2.1, pp. 6–7, and Remark 2.2, p. 7.",
+    "path": "README.md",
+    "prior_credit": "Daniele Bartoli, Martino Borello, and Giuseppe Marino pose Question 4.4 in the cited preprint. TrureTuring's fixed Lean declaration credits Nyx GPT Pro with the difference-polynomial construction and proof. It supplies an example in extension degree five for every odd base order, with saturation rank two and ambient dimension four.",
+    "revision": "6706ed60c53727770736bcbea5a643f3b90c14f3",
+    "sha256": "9ac016b592330afc5f6f3682b34638f100b7fb2d68c169198e03ed74bb70c544"
+  },
+  "source_digest": "9ac016b592330afc5f6f3682b34638f100b7fb2d68c169198e03ed74bb70c544",
+  "sources": {
+    "README.md": {
+      "sha256": "9ac016b592330afc5f6f3682b34638f100b7fb2d68c169198e03ed74bb70c544"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped LinearAlgebra.Projectivization\n\nabbrev BartoliBorelloMarino44.Ambient (E : Type) := (E × E) × (E × E)\n\n/-- The projective points represented by the nonzero vectors of a base-field subspace. -/\ndef BartoliBorelloMarino44.projectivePoints\n    {F E : Type} [Field F] [Field E] [Algebra F E]\n    (U : Submodule F (BartoliBorelloMarino44.Ambient E)) :\n    Set (ℙ E (BartoliBorelloMarino44.Ambient E)) :=\n  {p | ∃ v ∈ U, ∃ hv : v ≠ 0, Projectivization.mk E v hv = p}\n\n/-- The subspace from Theorem 2.1 and Remark 2.2 with one Frobenius block. -/\nnoncomputable def BartoliBorelloMarino44.moore\n    (F E : Type) [Field F] [Fintype F] [Field E] [Algebra F E] (s : Fin 4) :\n    Submodule F (BartoliBorelloMarino44.Ambient E) :=\n  let f := (FiniteField.frobeniusAlgHom F E ^ (s.val + 1)).toLinearMap\n  LinearMap.range ((LinearMap.id.prod f).prodMap\n    ((Algebra.linearMap F E).prodMap (Algebra.linearMap F E)))\n\ndef BartoliBorelloMarino44.coversTwo\n    {F E : Type} [Field F] [Field E] [Algebra F E]\n    (U : Submodule F (BartoliBorelloMarino44.Ambient E)) : Prop :=\n  ∀ z : BartoliBorelloMarino44.Ambient E, ∃ u ∈ U, ∃ v ∈ U, ∃ a b : E, a • u + b • v = z\n\ndef BartoliBorelloMarino44.coversOne\n    {F E : Type} [Field F] [Field E] [Algebra F E]\n    (U : Submodule F (BartoliBorelloMarino44.Ambient E)) : Prop :=\n  ∀ z : BartoliBorelloMarino44.Ambient E, ∃ u ∈ U, ∃ a : E, a • u = z\n\nopen BartoliBorelloMarino44 in\n/-- Question 4.4 for every odd base order with ρ = t = 2 and m = 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F E : Type) [Field F] [Fintype F] [Field E] [Finite E] [Algebra F E],\n    Module.finrank F E = 5 → Odd (Fintype.card F) →\n      ∃ U : Submodule F (Ambient E),\n        Module.finrank F U = 7 ∧ coversTwo U ∧ ¬ coversOne U ∧\n        (∀ V : Submodule F (Ambient E), coversTwo V → Module.finrank F U ≤ Module.finrank F V) ∧\n        ∀ (s : Fin 4) (σ : E ≃+* E),\n          letI : RingHomInvPair (σ : E →+* E) (σ.symm : E →+* E) :=\n            RingHomInvPair.of_ringEquiv σ\n          letI : RingHomInvPair (σ.symm : E →+* E) (σ : E →+* E) :=\n            RingHomInvPair.of_ringEquiv σ.symm\n          ∀ T : Ambient E ≃ₛₗ[(σ : E →+* E)] Ambient E,\n            Projectivization.map T.toLinearMap T.injective '' projectivePoints U ≠\n              projectivePoints (moore F E s)\n",
+    "state": "preparing",
+    "target_digest": "a34b9cb305e5e4d1f2c71bb4dc82e9c6888b4bf920d866a0d8d4abf542f23a0d"
+  },
+  "target_id": "proposition"
+}

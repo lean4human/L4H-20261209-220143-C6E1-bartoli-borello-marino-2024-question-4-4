@@ -24,6 +24,30 @@
           "value": "这些例子说明，即使达到最小底域维数，仍可得到定理 2.1 和注 2.2 的 Frobenius 构造之外的射影等价类。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is covered by zero coefficients and omitted from projectivization. The smallest odd base order is included. The permitted Frobenius exponents form the four nonzero classes modulo five.",
+        "correspondence": {
+          "conclusion": "One dimension-seven F-subspace covers all ambient vectors by two terms, fails one-term coverage, meets the minimum against all two-covering subspaces and avoids every semilinear projective comparison.",
+          "correspondence": "The range defining each Moore block is the stated Frobenius graph with two base-field coordinates. Projectivization realizes the nonzero-vector classes and sends them along the quantified equivalence.",
+          "definitions": "Definitions 1.1, 1.2 and 1.4 give exact saturation and the associated projective point set. Definition 1.7 defines the minimum base-field dimension among the systems.",
+          "hypotheses": "The frozen manuscript fixes ρ = t = 2 and m = 5, and asks uniformly over all odd prime powers. Lean encodes the same field data through F, E and their algebra map.",
+          "reviewer": "site-review-zN1wvdPBgGmE1CTrT1cnrq4ogwtg9eThdU222gC5JnY",
+          "scope": "The frozen target supplies an affirmative example family for the existential question. The independent Questions 4.2 and 4.3 and the wider classification discussion have their own scopes.",
+          "source_statement": "Question 4.4 on page 13 of arXiv:2306.17081v2 asks for minimum-dimension rank-ρ examples inequivalent to the constructions of Theorem 2.1 and Remark 2.2."
+        },
+        "dependencies": "Use the versioned paper, the frozen README and Target, and Mathlib’s finite-field, submodule and projectivization definitions. The registered proof is a fixed TrureTuring reference for later topic CI.",
+        "domains": "The vector domain is E^4, subspaces and dimensions use F, projective spans and scalars use E, and semilinearity can use any field automorphism of E.",
+        "evidence": {
+          "audit_sha256": "d866d8e2f9aa50db28d2386a1c9da97f84aa66924248736f6fed95219631ba75",
+          "owner_pull_request": 2,
+          "proposal_sha256": "f10ba1666f8642559baf3594d3a35c458d84457ec5e7c8e0a3b1681f12fd5194"
+        },
+        "nonvacuity": "Finite-field extensions of every stated order exist. The fixed upstream declaration gives a single explicit dimension-seven witness for each admissible pair, and the comparison family is nonempty.",
+        "preparer": "site-publication-6706ed60c53727770736bcbea5a643f3b90c14f3",
+        "reviewer": "site-review-zN1wvdPBgGmE1CTrT1cnrq4ogwtg9eThdU222gC5JnY",
+        "source_sha256": "9ac016b592330afc5f6f3682b34638f100b7fb2d68c169198e03ed74bb70c544",
+        "target_digest": "a34b9cb305e5e4d1f2c71bb4dc82e9c6888b4bf920d866a0d8d4abf542f23a0d"
+      },
       "source": {
         "authors": [
           "Daniele Bartoli",
@@ -36,7 +60,7 @@
         "revision": "6706ed60c53727770736bcbea5a643f3b90c14f3",
         "sha256": "9ac016b592330afc5f6f3682b34638f100b7fb2d68c169198e03ed74bb70c544"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a34b9cb305e5e4d1f2c71bb4dc82e9c6888b4bf920d866a0d8d4abf542f23a0d"
     }
   }
